@@ -1,0 +1,402 @@
+{
+  "repos": {
+    "alacritty/alacritty": {
+      "category": "developer",
+      "kind": "app"
+    },
+    "AlistGo/alist": {
+      "category": "network",
+      "kind": "cli"
+    },
+    "ankitects/anki": {
+      "category": "productivity",
+      "kind": "app"
+    },
+    "astral-sh/ruff": {
+      "category": "developer",
+      "kind": "cli"
+    },
+    "astral-sh/uv": {
+      "category": "developer",
+      "kind": "cli",
+      "blurbs": {
+        "en": "Python package and project manager.",
+        "ko": "Python 패키지와 프로젝트 관리 도구입니다.",
+        "ja": "Python のパッケージ・プロジェクト管理ツールです。"
+      }
+    },
+    "block/buzz": {
+      "category": "productivity",
+      "kind": "app"
+    },
+    "BurntSushi/ripgrep": {
+      "category": "developer",
+      "kind": "cli",
+      "blurbs": {
+        "en": "Fast recursive text search.",
+        "ko": "폴더 안의 글자를 빠르게 검색합니다.",
+        "ja": "フォルダー内のテキストを高速に検索します。"
+      }
+    },
+    "casey/just": {
+      "category": "developer",
+      "kind": "cli"
+    },
+    "cli/cli": {
+      "name": "GitHub CLI"
+    },
+    "dbeaver/dbeaver": {
+      "category": "developer",
+      "kind": "app",
+      "blurbs": {
+        "en": "Database client for many SQL databases.",
+        "ko": "여러 SQL 데이터베이스를 다루는 클라이언트입니다.",
+        "ja": "多くの SQL データベースに対応するクライアントです。"
+      }
+    },
+    "denoland/deno": {
+      "category": "developer",
+      "kind": "cli"
+    },
+    "Devolutions/UniGetUI": {
+      "category": "system",
+      "kind": "app"
+    },
+    "flameshot-org/flameshot": {
+      "category": "utilities",
+      "kind": "app",
+      "blurbs": {
+        "en": "Screenshot tool with annotation.",
+        "ko": "주석을 달 수 있는 스크린샷 도구입니다.",
+        "ja": "注釈を付けられるスクリーンショットツールです。"
+      }
+    },
+    "fluxerapp/fluxer": {
+      "category": "network",
+      "kind": "app"
+    },
+    "FreeCAD/FreeCAD": {
+      "category": "media",
+      "kind": "app",
+      "blurbs": {
+        "en": "Parametric 3D modeler.",
+        "ko": "파라메트릭 3D 모델링 프로그램입니다.",
+        "ja": "パラメトリック 3D モデラーです。"
+      }
+    },
+    "Genymobile/scrcpy": {
+      "category": "utilities",
+      "kind": "app",
+      "blurbs": {
+        "en": "Mirrors and controls an Android device.",
+        "ko": "Android 기기 화면을 PC에서 보고 조작합니다.",
+        "ja": "Android 端末の画面を PC に表示して操作します。"
+      }
+    },
+    "godotengine/godot": {
+      "category": "developer",
+      "kind": "app",
+      "blurbs": {
+        "en": "2D and 3D game engine.",
+        "ko": "2D와 3D 게임 엔진입니다.",
+        "ja": "2D・3D のゲームエンジンです。"
+      }
+    },
+    "gohugoio/hugo": {
+      "category": "developer",
+      "kind": "cli"
+    },
+    "googleworkspace/cli": {
+      "name": "Google Workspace CLI"
+    },
+    "jesseduffield/lazygit": {
+      "category": "developer",
+      "kind": "cli",
+      "blurbs": {
+        "en": "Terminal UI for git.",
+        "ko": "터미널에서 쓰는 git 화면 도구입니다.",
+        "ja": "ターミナル用の git UI です。"
+      }
+    },
+    "jgraph/drawio-desktop": {
+      "name": "draw.io Desktop"
+    },
+    "junegunn/fzf": {
+      "category": "utilities",
+      "kind": "cli",
+      "blurbs": {
+        "en": "Command-line fuzzy finder.",
+        "ko": "명령줄 퍼지 검색 도구입니다.",
+        "ja": "コマンドラインのあいまい検索ツールです。"
+      }
+    },
+    "keepassxreboot/keepassxc": {
+      "category": "security",
+      "kind": "app",
+      "blurbs": {
+        "en": "Offline password manager.",
+        "ko": "오프라인 비밀번호 관리자입니다.",
+        "ja": "オフラインのパスワードマネージャーです。"
+      }
+    },
+    "kunkundi/crossdesk": {
+      "category": "network",
+      "kind": "app"
+    },
+    "laurent22/joplin": {
+      "category": "productivity",
+      "kind": "app",
+      "blurbs": {
+        "en": "Note taking and to-do app with sync.",
+        "ko": "동기화를 지원하는 노트와 할 일 앱입니다.",
+        "ja": "同期に対応したノート・ToDo アプリです。"
+      }
+    },
+    "lightpanda-io/browser": {
+      "name": "Lightpanda"
+    },
+    "localsend/localsend": {
+      "category": "network",
+      "kind": "app",
+      "blurbs": {
+        "en": "Sends files between nearby devices over the local network.",
+        "ko": "같은 네트워크의 기기끼리 파일을 주고받습니다.",
+        "ja": "同じネットワーク内の端末間でファイルを送ります。"
+      }
+    },
+    "lutzroeder/netron": {
+      "category": "developer",
+      "kind": "app"
+    },
+    "microsoft/PowerToys": {
+      "category": "utilities",
+      "kind": "app",
+      "blurbs": {
+        "en": "Microsoft's set of Windows productivity utilities.",
+        "ko": "Windows 작업을 돕는 Microsoft의 도구 모음입니다.",
+        "ja": "Windows の作業を助ける Microsoft のユーティリティ集です。"
+      }
+    },
+    "microsoft/terminal": {
+      "category": "developer",
+      "kind": "app",
+      "blurbs": {
+        "en": "Windows Terminal.",
+        "ko": "Windows 터미널입니다.",
+        "ja": "Windows ターミナルです。"
+      },
+      "name": "Windows Terminal"
+    },
+    "microsoft/WSL": {
+      "category": "system",
+      "kind": "app"
+    },
+    "mifi/lossless-cut": {
+      "category": "media",
+      "kind": "app",
+      "blurbs": {
+        "en": "Trims video and audio without re-encoding.",
+        "ko": "다시 인코딩하지 않고 영상과 음성을 자릅니다.",
+        "ja": "再エンコードせずに動画と音声をカットします。"
+      }
+    },
+    "mpv-player/mpv": {
+      "category": "media",
+      "kind": "app"
+    },
+    "notepad-plus-plus/notepad-plus-plus": {
+      "category": "developer",
+      "kind": "app",
+      "blurbs": {
+        "en": "Text and source code editor for Windows.",
+        "ko": "Windows용 텍스트와 소스 코드 편집기입니다.",
+        "ja": "Windows 用のテキスト・ソースコードエディタです。"
+      }
+    },
+    "nushell/nushell": {
+      "category": "developer",
+      "kind": "cli"
+    },
+    "obsproject/obs-studio": {
+      "category": "media",
+      "kind": "app",
+      "blurbs": {
+        "en": "Live streaming and screen recording.",
+        "ko": "라이브 방송과 화면 녹화 프로그램입니다.",
+        "ja": "ライブ配信と画面録画のソフトです。"
+      }
+    },
+    "oven-sh/bun": {
+      "category": "developer",
+      "kind": "cli"
+    },
+    "pbatard/rufus": {
+      "category": "system",
+      "kind": "app",
+      "blurbs": {
+        "en": "Creates bootable USB drives.",
+        "ko": "부팅 USB를 만듭니다.",
+        "ja": "起動用 USB ドライブを作成します。"
+      }
+    },
+    "pnpm/pnpm": {
+      "category": "developer",
+      "kind": "cli"
+    },
+    "psf/black": {
+      "category": "developer",
+      "kind": "cli"
+    },
+    "qarmin/czkawka": {
+      "category": "system",
+      "kind": "app",
+      "blurbs": {
+        "en": "Finds duplicate and unneeded files.",
+        "ko": "중복 파일과 불필요한 파일을 찾습니다.",
+        "ja": "重複ファイルや不要なファイルを探します。"
+      }
+    },
+    "qbittorrent/qBittorrent": {
+      "category": "network",
+      "kind": "app",
+      "blurbs": {
+        "en": "BitTorrent client.",
+        "ko": "BitTorrent 클라이언트입니다.",
+        "ja": "BitTorrent クライアントです。"
+      }
+    },
+    "rclone/rclone": {
+      "category": "network",
+      "kind": "cli",
+      "blurbs": {
+        "en": "Syncs files with cloud storage.",
+        "ko": "클라우드 저장소와 파일을 동기화합니다.",
+        "ja": "クラウドストレージとファイルを同期します。"
+      }
+    },
+    "restic/restic": {
+      "category": "system",
+      "kind": "cli",
+      "blurbs": {
+        "en": "Encrypted, deduplicating backup.",
+        "ko": "암호화와 중복 제거를 지원하는 백업 도구입니다.",
+        "ja": "暗号化と重複排除に対応したバックアップツールです。"
+      }
+    },
+    "rustdesk/rustdesk": {
+      "category": "network",
+      "kind": "app",
+      "blurbs": {
+        "en": "Remote desktop with a self-hosted server option.",
+        "ko": "직접 서버를 둘 수 있는 원격 데스크톱입니다.",
+        "ja": "自前のサーバーも使えるリモートデスクトップです。"
+      }
+    },
+    "ShareX/ShareX": {
+      "category": "utilities",
+      "kind": "app",
+      "blurbs": {
+        "en": "Screen capture and recording with sharing tools.",
+        "ko": "화면 캡처와 녹화, 공유 도구입니다.",
+        "ja": "画面キャプチャと録画、共有のツールです。"
+      }
+    },
+    "sharkdp/bat": {
+      "category": "developer",
+      "kind": "cli",
+      "blurbs": {
+        "en": "File viewer with syntax highlighting.",
+        "ko": "구문 강조를 지원하는 파일 보기 도구입니다.",
+        "ja": "構文ハイライト付きのファイル表示ツールです。"
+      }
+    },
+    "sharkdp/fd": {
+      "category": "utilities",
+      "kind": "cli",
+      "blurbs": {
+        "en": "Simple and fast alternative to find.",
+        "ko": "find를 대신하는 빠른 파일 찾기 도구입니다.",
+        "ja": "find の代わりに使える高速なファイル検索です。"
+      }
+    },
+    "skylot/jadx": {
+      "category": "developer",
+      "kind": "app"
+    },
+    "spacedriveapp/spacedrive": {
+      "category": "utilities",
+      "kind": "app"
+    },
+    "Stirling-Tools/Stirling-PDF": {
+      "category": "productivity",
+      "kind": "app",
+      "blurbs": {
+        "en": "PDF editing toolkit.",
+        "ko": "PDF 편집 도구 모음입니다.",
+        "ja": "PDF 編集ツール集です。"
+      }
+    },
+    "syncthing/syncthing": {
+      "category": "network",
+      "kind": "app",
+      "blurbs": {
+        "en": "Syncs files directly between your devices.",
+        "ko": "기기 사이의 파일을 직접 동기화합니다.",
+        "ja": "端末間でファイルを直接同期します。"
+      }
+    },
+    "telegramdesktop/tdesktop": {
+      "category": "network",
+      "kind": "app"
+    },
+    "usebruno/bruno": {
+      "category": "developer",
+      "kind": "app",
+      "blurbs": {
+        "en": "API client that stores collections as local files.",
+        "ko": "요청 모음을 로컬 파일로 저장하는 API 클라이언트입니다.",
+        "ja": "コレクションをローカルファイルに保存する API クライアントです。"
+      }
+    },
+    "utmapp/UTM": {
+      "category": "system",
+      "kind": "app"
+    },
+    "ventoy/Ventoy": {
+      "category": "system",
+      "kind": "app",
+      "blurbs": {
+        "en": "Boots ISO files directly from a USB drive.",
+        "ko": "ISO 파일을 USB에 복사해 바로 부팅합니다.",
+        "ja": "USB にコピーした ISO から直接起動します。"
+      }
+    },
+    "VSCodium/vscodium": {
+      "category": "developer",
+      "kind": "app",
+      "blurbs": {
+        "en": "VS Code builds without Microsoft branding or telemetry.",
+        "ko": "Microsoft 상표와 원격 분석을 뺀 VS Code 빌드입니다.",
+        "ja": "Microsoft の商標とテレメトリを除いた VS Code ビルドです。"
+      }
+    },
+    "yt-dlp/yt-dlp": {
+      "category": "media",
+      "kind": "cli",
+      "blurbs": {
+        "en": "Command-line audio and video downloader.",
+        "ko": "명령줄에서 영상과 음성을 내려받습니다.",
+        "ja": "コマンドラインで動画と音声をダウンロードします。"
+      }
+    },
+    "zed-industries/zed": {
+      "category": "developer",
+      "kind": "app"
+    },
+    "zen-browser/desktop": {
+      "category": "network",
+      "kind": "app",
+      "name": "Zen Browser"
+    }
+  }
+}

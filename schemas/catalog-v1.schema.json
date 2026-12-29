@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ForUltraplayer/patchcrab-catalog/main/schemas/catalog-v1.schema.json",
+  "title": "PatchCrab Discover catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "expires_at", "feeds", "removed", "entries"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "generated_at": { "$ref": "#/$defs/time" },
+    "expires_at": { "$ref": "#/$defs/time" },
+    "feeds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trending", "new_releases", "popular"],
+      "properties": {
+        "trending": { "$ref": "#/$defs/feed" },
+        "new_releases": { "$ref": "#/$defs/feed" },
+        "popular": { "$ref": "#/$defs/feed" }
+      }
+    },
+    "removed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repo_id", "repo", "reason", "removed_at"],
+        "properties": {
+          "repo_id": { "$ref": "#/$defs/id" },
+          "repo": { "$ref": "#/$defs/repo" },
+          "reason": { "enum": ["archived_or_removed", "blocked", "no_installable_asset"] },
+          "removed_at": { "$ref": "#/$defs/time" }
+        }
+      }
+    },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "id": { "type": "integer", "minimum": 1 },
+    "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", "maxLength": 140 },
+    "time": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "feed": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "blurb": { "type": "string", "maxLength": 200 },
+    "readme": {
+      "type": "string",
+      "pattern": "^(docs/)?[Rr][Ee][Aa][Dd][Mm][Ee][._-][A-Za-z_-]{2,5}\\.[A-Za-z]{2,8}$",
+      "maxLength": 40
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo_id", "repo", "name", "description", "blurbs", "category", "kind", "stars", "stars_delta_7d",
+        "created_at", "latest_tag", "latest_published_at", "license", "platforms", "forms", "has_digest",
+        "localized_readmes", "homepage"
+      ],
+      "properties": {
+        "repo_id": { "$ref": "#/$defs/id" },
+        "repo": { "$ref": "#/$defs/repo" },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "blurbs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "en": { "$ref": "#/$defs/blurb" },
+            "ko": { "$ref": "#/$defs/blurb" },
+            "ja": { "$ref": "#/$defs/blurb" }
+          }
+        },
+        "category": {
+          "enum": ["productivity", "developer", "media", "utilities", "system", "network", "security", "other"]
+        },
+        "kind": { "enum": ["app", "cli"] },
+        "stars": { "type": "integer", "minimum": 0 },
+        "stars_delta_7d": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+        "created_at": { "$ref": "#/$defs/time" },
+        "latest_tag": { "type": "string", "maxLength": 100 },
+        "latest_published_at": { "$ref": "#/$defs/time" },
+        "license": { "anyOf": [{ "type": "string", "maxLength": 60 }, { "type": "null" }] },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["windows-x64", "windows-arm64", "linux-x64", "linux-arm64"] }
+        },
+        "forms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["installer", "portable", "appimage", "deb"] }
+        },
+        "has_digest": { "type": "boolean" },
+        "localized_readmes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "en": { "$ref": "#/$defs/readme" },
+            "ko": { "$ref": "#/$defs/readme" },
+            "ja": { "$ref": "#/$defs/readme" }
+          }
+        },
+        "homepage": {
+          "anyOf": [{ "type": "string", "pattern": "^https?://", "maxLength": 200 }, { "type": "null" }]
+        }
+      }
+    }
+  }
+}

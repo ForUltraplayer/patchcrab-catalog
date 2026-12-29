@@ -1,0 +1,262 @@
+{
+  "allow": [
+    "anchore/syft",
+    "BCUninstaller/Bulk-Crap-Uninstaller",
+    "danielmiessler/Fabric",
+    "diasurgical/DevilutionX",
+    "dstotijn/hetty",
+    "earthly/earthly",
+    "gohugoio/hugo",
+    "kellyjonbrazil/jc",
+    "OpenRA/OpenRA",
+    "OpenRCT2/OpenRCT2",
+    "PDFCraftTool/pdfcraft",
+    "Swordfish90/cool-retro-term",
+    "winfunc/opcode"
+  ],
+  "owners": [],
+  "repos": {
+    "tailwindlabs/tailwindcss": "library_or_framework",
+    "grpc-ecosystem/grpc-gateway": "library_or_framework",
+    "linkerd/linkerd2": "server_infrastructure",
+    "electron/electron": "library_or_framework",
+    "opencv/opencv": "library_or_framework",
+    "protocolbuffers/protobuf": "library_or_framework",
+    "llvm/llvm-project": "library_or_framework",
+    "JetBrains/kotlin": "library_or_framework",
+    "longbridge/gpui-kit": "library_or_framework",
+    "flet-dev/flet": "library_or_framework",
+    "swc-project/swc": "library_or_framework",
+    "istio/istio": "server_infrastructure",
+    "kajisho5/ffmpeg-skill": "not_an_app",
+    "mvanhorn/last30days-skill": "not_an_app",
+    "moonD4rk/HackBrowserData": "abuse_tool",
+    "peass-ng/PEASS-ng": "abuse_tool",
+    "xtekky/gpt4free": "account_or_quota_relay",
+    "Ebony-Vinyl/dsh-our-free-model": "account_or_quota_relay",
+    "Wei-Shaw/sub2api": "account_or_quota_relay",
+    "Predidit/Kazumi": "crack_activator_piracy",
+    "boykopovar/AnyPS5": "crack_activator_piracy",
+    "valentderah/totk-pc-recomp": "crack_activator_piracy",
+    "LNPANDY/NX2Apple": "crack_activator_piracy",
+    "etcd-io/etcd": "server_infrastructure",
+    "prometheus/prometheus": "server_infrastructure",
+    "traefik/traefik": "server_infrastructure",
+    "ClickHouse/ClickHouse": "server_infrastructure",
+    "dragonflydb/dragonfly": "server_infrastructure",
+    "qdrant/qdrant": "server_infrastructure",
+    "PostgREST/postgrest": "server_infrastructure",
+    "meilisearch/meilisearch": "server_infrastructure",
+    "surrealdb/surrealdb": "server_infrastructure",
+    "seaweedfs/seaweedfs": "server_infrastructure",
+    "rustfs/rustfs": "server_infrastructure",
+    "rqlite/rqlite": "server_infrastructure",
+    "juanfont/headscale": "server_infrastructure",
+    "grafana/grafana": "server_infrastructure",
+    "caddyserver/caddy": "server_infrastructure",
+    "kubeshark/kubeshark": "server_infrastructure",
+    "langgenius/dify": "platform_companion_cli",
+    "infiniflow/ragflow": "platform_companion_cli",
+    "gkd-kit/gkd": "not_a_desktop_app",
+    "router-for-me/CLIProxyAPI": "account_or_quota_relay",
+    "tashfeenahmed/freellmapi": "account_or_quota_relay",
+    "cheaper-inference/OmniRoute": "account_or_quota_relay",
+    "miuuyy/codex-chatgpt-web": "account_or_quota_relay",
+    "lbjlaq/Antigravity-Manager": "account_or_quota_relay",
+    "yetone/magpie": "account_or_quota_relay",
+    "hsliuping/TradingAgents-CN": "crypto_wallet_or_trading",
+    "google/flatbuffers": "library_or_framework",
+    "getarcaneapp/arcane": "platform_companion_cli",
+    "hindsightai/hindsight": "platform_companion_cli"
+  },
+  "rules": [
+    {
+      "reason": "adult_content",
+      "topics": [
+        "nsfw",
+        "porn",
+        "pornography",
+        "hentai",
+        "adult-content"
+      ],
+      "patterns": [
+        "\\bhentai\\b",
+        "\\bporn\\w*",
+        "\\bnsfw\\b",
+        "\\buncensored\\b",
+        "成人内容",
+        "里番"
+      ]
+    },
+    {
+      "reason": "game_cheat",
+      "topics": [
+        "cheat",
+        "cheats",
+        "game-cheat",
+        "game-hacking",
+        "aimbot",
+        "wallhack",
+        "esp-hack"
+      ],
+      "patterns": [
+        "\\baim[- ]?bot\\b",
+        "\\bwall[- ]?hack",
+        "\\bgame[- ](?:cheat|hack)",
+        "\\bcheat (?:engine|menu|loader)\\b",
+        "\\bunlock all (?:skins|items)\\b",
+        "\\btrainer for\\b",
+        "游戏外挂"
+      ]
+    },
+    {
+      "reason": "crack_activator_piracy",
+      "topics": [
+        "crack",
+        "keygen",
+        "activator",
+        "kms",
+        "kms-activator",
+        "windows-activation",
+        "office-activation",
+        "piracy",
+        "warez"
+      ],
+      "patterns": [
+        "\\bactivator\\b",
+        "\\bkeygen\\b",
+        "\\bcracked\\b",
+        "\\bcrack(?:ing)? (?:software|license|games?)\\b",
+        "\\bpirat(?:ed|e games|ing)\\b",
+        "\\bKMS\\b",
+        "\\b(?:windows|office) activation\\b",
+        "\\bactivat(?:e|ion|ing) (?:of )?(?:windows|office)\\b",
+        "\\bbypass(?:es|ing)? (?:the )?(?:license|drm|activation|trial|paywall)",
+        "\\bsteam (?:emulator|unlocker)\\b",
+        "\\bdlc unlocker\\b",
+        "\\bunlock(?:s|ing)? (?:premium|pro features)\\b",
+        "\\breset trial\\b",
+        "\\bfree premium\\b",
+        "破解",
+        "激活工具",
+        "免费不限量"
+      ]
+    },
+    {
+      "reason": "crypto_wallet_or_trading",
+      "topics": [
+        "wallet",
+        "crypto-wallet",
+        "bitcoin-wallet",
+        "trading-bot",
+        "crypto-trading",
+        "cryptocurrency-trading",
+        "mining",
+        "crypto-mining",
+        "miner",
+        "airdrop",
+        "sniper-bot"
+      ],
+      "patterns": [
+        "\\b(?:crypto(?:currency)?|bitcoin|ethereum|solana|monero) (?:wallet|miner|mining|trading)",
+        "\\btrading bot\\b",
+        "\\bsniper bot\\b",
+        "\\bairdrop (?:bot|farm)",
+        "\\bcryptocurrency miner\\b",
+        "\\btrading (?:framework|bot)s?\\b",
+        "交易框架",
+        "交易机器人"
+      ]
+    },
+    {
+      "reason": "kernel_driver",
+      "topics": [
+        "kernel-driver",
+        "windows-driver",
+        "rootkit"
+      ],
+      "patterns": [
+        "\\bkernel[- ](?:mode )?driver\\b",
+        "\\brootkit\\b"
+      ]
+    },
+    {
+      "reason": "windows_debloat",
+      "topics": [
+        "debloat",
+        "debloater",
+        "windows-debloat",
+        "windows-debloater",
+        "debloat-windows"
+      ],
+      "patterns": [
+        "\\bde-?bloat",
+        "\\b(?:disable|remove) (?:windows )?(?:telemetry|defender|updates?)\\b",
+        "\\bwindows (?:defender|update) (?:remover|disabler|blocker)\\b"
+      ]
+    },
+    {
+      "reason": "abuse_tool",
+      "topics": [
+        "stealer",
+        "malware-builder",
+        "ddos",
+        "spammer",
+        "botnet",
+        "rat"
+      ],
+      "patterns": [
+        "\\b(?:token|password|cookie) (?:grabber|stealer)\\b",
+        "\\bddos (?:tool|attack)",
+        "\\bmass[- ](?:report|dm)\\b",
+        "\\bauto[- ]?clicker for\\b",
+        "\\bprivilege escalation\\b",
+        "\\b(?:decrypt|extract|dump)\\w*(?: and export)? (?:saved )?(?:browser )?passwords\\b"
+      ]
+    },
+    {
+      "reason": "library_or_framework",
+      "topics": [
+        "library",
+        "sdk",
+        "framework",
+        "npm-package",
+        "python-library",
+        "rust-library",
+        "crate",
+        "react-component",
+        "ui-library",
+        "component-library",
+        "game-engine-library",
+        "api-wrapper"
+      ],
+      "unless_topics": [
+        "app",
+        "desktop-app",
+        "desktop-application",
+        "gui",
+        "cli",
+        "command-line-tool",
+        "editor",
+        "ide"
+      ],
+      "description_patterns": [
+        "^\\W*(?::\\w+:\\s*)?(?:an? |the )?(?:[\\w+#.,-]+ ){0,6}?(?:library|sdk|framework|bindings|toolkit) (?:for|to|that)\\b",
+        "\\b(?:library|sdk|framework|bindings) (?:for|to build)\\b",
+        "^\\W*(?::\\w+:\\s*)?build (?:[\\w-]+ ){0,4}(?:apps|applications)\\b",
+        "\\bG?UI (?:library|framework|toolkit|components)\\b",
+        "\\b(?:game|rendering|inference) (?:engine|framework) (?:for|library)\\b"
+      ]
+    },
+    {
+      "reason": "account_or_quota_relay",
+      "patterns": [
+        "\\b(?:free )?tokens? (?:a|per) month\\b",
+        "\\bfree (?:LLM )?(?:providers|model endpoints)\\b",
+        "\\bpool every plan\\b",
+        "\\baccount (?:switcher|switching|rotation|pool)\\b",
+        "拼车"
+      ]
+    }
+  ]
+}

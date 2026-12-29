@@ -1,0 +1,77 @@
+# @file update-catalog.yml
+# @brief 매일 카탈로그를 만들어 검증한 뒤 main에 커밋함. 개인 토큰이나 secret 없이 GITHUB_TOKEN만 사용
+
+name: Update catalog
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-catalog
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read # 저장소 읽기
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: python -m unittest discover -s tests
+      - name: Generate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/generate_catalog.py
+      - name: Validate
+        run: python scripts/generate_catalog.py --validate-only
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: catalog
+          path: catalog/v1/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Commit catalog
+    needs: generate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # 만든 카탈로그를 main에 커밋
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: catalog
+          path: catalog/v1/
+      - name: Validate
+        run: python3 scripts/generate_catalog.py --validate-only
+      - name: Commit and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add catalog/v1/catalog.json catalog/v1/star-history.json
+          if git diff --cached --quiet; then
+            echo "catalog unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "카탈로그 갱신"
+          gh auth setup-git
+          git push origin HEAD:main
