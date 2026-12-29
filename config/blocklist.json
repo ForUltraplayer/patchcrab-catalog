@@ -67,7 +67,50 @@
     "hsliuping/TradingAgents-CN": "crypto_wallet_or_trading",
     "google/flatbuffers": "library_or_framework",
     "getarcaneapp/arcane": "platform_companion_cli",
-    "hindsightai/hindsight": "platform_companion_cli"
+    "hindsightai/hindsight": "platform_companion_cli",
+    "Eglantine-Community/Eglantine": "console_piracy_or_jailbreak",
+    "zortos293/Lichii": "console_piracy_or_jailbreak",
+    "phantomptr/ps5upload": "console_piracy_or_jailbreak",
+    "traumzip/Ounce2NX": "console_piracy_or_jailbreak",
+    "Dittobyte/Recompia": "console_piracy_or_jailbreak",
+    "isaac-btw/AmericasLauncher": "console_piracy_or_jailbreak",
+    "palera1n/palera1n": "console_piracy_or_jailbreak",
+    "NotHGM/save-garage": "game_cheat",
+    "jackotom/hongguo-drama": "crack_activator_piracy",
+    "margbug01/MyDouyin": "crack_activator_piracy",
+    "my-name-is-alan/iDuanJu": "crack_activator_piracy",
+    "arixbit/xiaomu-desktop": "crack_activator_piracy",
+    "incldue/CineFlow": "crack_activator_piracy",
+    "gaozhangmin/boxplayer": "crack_activator_piracy",
+    "Xanerix/guoapp": "crack_activator_piracy",
+    "Sxuan-Coder/open-apex-drama": "crack_activator_piracy",
+    "ch6vip/novel-sound": "crack_activator_piracy",
+    "lanyeeee/jmcomic-downloader": "crack_activator_piracy",
+    "raoxwup/haka_comic": "crack_activator_piracy",
+    "CyrilPeng/Venera-Next": "crack_activator_piracy",
+    "breeze-project-org/Breeze": "crack_activator_piracy",
+    "fancydirty/mediary-scout": "crack_activator_piracy",
+    "LibationOrg/Libation": "crack_activator_piracy",
+    "mufeedvh/pdfrip": "crack_activator_piracy",
+    "aimod-cc/Agent2API": "account_or_quota_relay",
+    "kittors/CliRelay": "account_or_quota_relay",
+    "ithtelab/workbuddy-manager": "account_or_quota_relay",
+    "niyouqianma/workbuddy2api-hub": "account_or_quota_relay",
+    "linguo2625469/workbuddy2api-panel": "account_or_quota_relay",
+    "flymuxdotdev/suno2api-go": "account_or_quota_relay",
+    "Mag1cFall/AIStudio2API": "account_or_quota_relay",
+    "LAGcomcom/zen-gate": "account_or_quota_relay",
+    "uwuclxdy/clauth": "account_or_quota_relay",
+    "LiteLoaderCC/LiteloaderCC": "abuse_tool",
+    "donutbrowser/donutbrowser": "abuse_tool",
+    "ProxyShard/ShardBrowser": "abuse_tool",
+    "physicsdolphin/nv-uefi-unlocker": "kernel_driver",
+    "Chia-Network/chia-blockchain": "crypto_wallet_or_trading",
+    "lbryio/lbry-desktop": "crypto_wallet_or_trading",
+    "nolan2628/ZVE10-Plugin": "not_a_desktop_app",
+    "termux/termux-x11": "not_a_desktop_app",
+    "tidev/titanium-sdk": "library_or_framework",
+    "sudoevolve/EUI-NEO": "library_or_framework"
   },
   "rules": [
     {
@@ -211,7 +254,10 @@
         "\\bmass[- ](?:report|dm)\\b",
         "\\bauto[- ]?clicker for\\b",
         "\\bprivilege escalation\\b",
-        "\\b(?:decrypt|extract|dump)\\w*(?: and export)? (?:saved )?(?:browser )?passwords\\b"
+        "\\b(?:decrypt|extract|dump)\\w*(?: and export)? (?:saved )?(?:browser )?passwords\\b",
+        "\\banti-?detect\\b",
+        "反检测",
+        "\\bpassword crack(?:ing|er)\\b"
       ]
     },
     {
@@ -255,7 +301,11 @@
         "\\bfree (?:LLM )?(?:providers|model endpoints)\\b",
         "\\bpool every plan\\b",
         "\\baccount (?:switcher|switching|rotation|pool)\\b",
-        "拼车"
+        "拼车",
+        "2api\\b",
+        "账号池|号池",
+        "反代成",
+        "多账号网关"
       ]
     }
   ]

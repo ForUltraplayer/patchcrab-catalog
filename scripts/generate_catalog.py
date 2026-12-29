@@ -35,7 +35,9 @@ REMOVED_KEEP_DAYS = 30
 HISTORY_KEEP_DAYS = 8
 MIN_ENTRIES = 50
 MAX_CATALOG_BYTES = 1_500_000
-MAX_CANDIDATES = 3200
+MAX_CANDIDATES = 9000
+# GraphQL 비용은 질의 하나에 1점이므로 한 번에 묶는 수가 곧 조회 가능한 후보 수다. 질의가 너무 크면 반으로 나눠 다시 보낸다.
+REPO_BATCH = 25
 
 # 저장소 이름만으로는 어떤 프로그램인지 알 수 없는 이름
 GENERIC_NAMES = {"app", "browser", "cli", "client", "core", "desktop", "server"}
@@ -594,7 +596,10 @@ class GitHub:
             data = self._request(url)
             return {"total": data["total_count"],
                     "items": [{"full_name": i["full_name"], "stars": i["stargazers_count"],
-                               "archived": i["archived"], "fork": i["fork"]} for i in data["items"]]}
+                               "archived": i["archived"], "fork": i["fork"], "licensed": bool(i["license"]),
+                               "language": i["language"], "topics": i.get("topics", []),
+                               "description": i["description"], "created_at": i["created_at"],
+                               "pushed_at": i["pushed_at"]} for i in data["items"]]}
 
         return self._cached(url, fetch)
 
@@ -683,17 +688,48 @@ def discovery_queries(now):
 
 
 def discover(api, now):
-    """검색 결과의 저장소 이름과 별 수."""
+    """검색 결과의 저장소 이름과 저장소 정보."""
     found = {}
     for query, pages in discovery_queries(now):
         for page in range(1, pages + 1):
             data = api.search(query, page)
             for item in data["items"]:
                 if not item["archived"] and (not item["fork"] or item["stars"] >= 1000):
-                    found[item["full_name"]] = item["stars"]
+                    found[item["full_name"]] = item
             if page * 100 >= min(data["total"], 1000):
                 break
     return found
+
+
+def worth_fetching(item, blocklist, now):
+    """검색 결과만으로 실릴 수 없다고 알 수 있는 저장소는 GraphQL로 조회하지 않는다."""
+    if item["language"] is None:  # 코드가 없는 목록 · 문서 저장소
+        return False
+    if (now - parse_time(item["pushed_at"])).days > POPULAR_MAX_RELEASE_DAYS:
+        return False
+    return not block_reason({
+        "nameWithOwner": item["full_name"],
+        "description": item["description"],
+        "licenseInfo": item["licensed"] or None,
+        "repositoryTopics": {"nodes": [{"topic": {"name": t}} for t in item["topics"]]},
+    }, blocklist)
+
+
+def order_candidates(found, before, blocklist, now):
+    """이전 항목(제거 여부를 항상 확인), 최근 1년에 만든 저장소, 나머지 순. 각각 별이 많은 순.
+
+    상한을 넘으면 뒤에서 잘리므로, 별이 적어도 trending 대상인 새 저장소를 앞에 둔다.
+    """
+    def rank(item):
+        fresh = (now - parse_time(item["created_at"])).days <= TRENDING_MAX_AGE_DAYS
+        return (not fresh, -item["stars"], item["full_name"])
+
+    others = sorted((i for n, i in found.items() if n not in before and worth_fetching(i, blocklist, now)), key=rank)
+    ordered = list(before) + [i["full_name"] for i in others]
+    cut = others[max(0, MAX_CANDIDATES - len(before)):]
+    print(f"found {len(found)}, worth fetching {len(ordered)}, cut by cap {len(cut)}"
+          + (f" (up to {max(i['stars'] for i in cut)} stars)" if cut else ""), file=sys.stderr)
+    return ordered[:MAX_CANDIDATES]
 
 
 def usable_repo(repo):
@@ -732,13 +768,10 @@ def collect(api, previous, blocklist, overrides, now):
     """후보를 조회해 실을 수 있는 항목과, 이전 항목 중 더는 실을 수 없는 것을 돌려준다."""
     before = {e["repo"]: e["repo_id"] for e in (previous or {}).get("entries", [])}
     found = discover(api, now)
-    # 이전 항목을 먼저 넣어 제거 여부를 항상 다시 확인한다.
-    ordered = list(before) + [n for n, _ in sorted(found.items(), key=lambda x: (-x[1], x[0])) if n not in before]
-    listed = {k.lower() for k in blocklist.get("repos", {})}
-    candidates = [n for n in ordered if n in before or n.lower() not in listed][:MAX_CANDIDATES]
+    candidates = order_candidates(found, before, blocklist, now)
     print(f"candidates: {len(candidates)} (search calls {api.search_calls})", file=sys.stderr)
 
-    fetched = api.repositories(candidates, _REPO_FIELDS, 10)
+    fetched = api.repositories(candidates, _REPO_FIELDS, REPO_BATCH)
     gone, usable = {}, {}
     for name, repo in fetched.items():
         old_id = before.get(name)

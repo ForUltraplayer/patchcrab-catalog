@@ -252,6 +252,24 @@ class RemovedTests(unittest.TestCase):
             1: "archived_or_removed", 2: "archived_or_removed", 3: "no_installable_asset", 4: "blocked"})
 
 
+class CandidateTests(unittest.TestCase):
+    def item(self, name, stars, created=800, pushed=1, **extra):
+        return {"full_name": name, "stars": stars, "licensed": True, "language": "Rust", "topics": [],
+                "description": "A desktop app", "created_at": ago(created), "pushed_at": ago(pushed), **extra}
+
+    def test_cap_keeps_previous_and_fresh_repositories(self):
+        found = {i["full_name"]: i for i in (
+            self.item("o/big", 90000), self.item("o/mid", 9000), self.item("o/fresh", 150, created=30),
+            self.item("o/list", 99999, language=None), self.item("o/dead", 99999, pushed=900),
+            self.item("o/unlicensed", 99999, licensed=False), self.item("o/cheat", 99999, description="Aimbot"))}
+        limit, gc.MAX_CANDIDATES = gc.MAX_CANDIDATES, 3
+        try:
+            ordered = gc.order_candidates(found, {"o/previous": 1}, BLOCKLIST, NOW)
+        finally:
+            gc.MAX_CANDIDATES = limit
+        self.assertEqual(ordered, ["o/previous", "o/fresh", "o/big"])
+
+
 class SchemaTests(unittest.TestCase):
     def catalog(self):
         items = entries(*(repo(f"o/app{i}", i, stars=2000 + i, created=100) for i in range(1, 4)))

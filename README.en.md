@@ -99,6 +99,9 @@ The full format is in [schemas/catalog-v1.schema.json](schemas/catalog-v1.schema
 | Server infrastructure | Databases, search engines, object stores, web servers and cluster tools that other services run on. Self-hosted apps that people use directly stay. | etcd, Prometheus, Traefik |
 | Platform companion CLI | The only release files are a CLI for a separate server platform | dify, ragflow |
 | AI account or free-tier relay | Relays subscription accounts or pooled free tiers as an API, or rotates accounts. Gateways for your own API keys stay. | |
+| Unauthorized content | Apps that aggregate video or comics from unauthorized sources, DRM removal tools | |
+| Current consoles | Emulators, game ports and jailbreak tools for Switch, Switch 2, PS5 and Xbox Series. Older-generation emulators stay. | |
+| Detection evasion | Anti-detect browsers, password extraction and cracking tools | |
 
 - A repository is never excluded for being new. Use `created_at` to mark new ones.
 
@@ -110,7 +113,7 @@ The full format is in [schemas/catalog-v1.schema.json](schemas/catalog-v1.schema
 | Fake star detection | Not performed |
 | Blocklist rules | Based on topics, description and name; misses and false positives are possible |
 | `kind`, `category` | Inferred; fix in [config/overrides.json](config/overrides.json) |
-| Candidates | Up to 3,200 repositories found through GitHub search, not all of GitHub |
+| Candidates | Results of GitHub searches by popularity, creation date, topic and language (up to 9,000), not all of GitHub. `new_releases` and `popular` are ranked within them. |
 | Linux `.tar.gz` | Not counted as an installable file |
 
 ## Corrections
@@ -126,7 +129,7 @@ Requires Python 3.12 or later, with no extra packages.
 
 1. Set the `GITHUB_TOKEN` environment variable, or sign in with `gh auth login`.
 2. Run the tests.
-3. Generate the catalog. This can take more than 10 minutes.
+3. Generate the catalog. This can take more than 30 minutes.
 4. Validate the result.
 
 ```sh

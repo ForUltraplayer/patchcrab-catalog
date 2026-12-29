@@ -99,6 +99,9 @@ curl -fsSL https://raw.githubusercontent.com/ForUltraplayer/patchcrab-catalog/ma
 | 서버 기반 시설 | 다른 서비스가 뒤에서 쓰는 데이터베이스 · 검색 엔진 · 객체 저장소 · 웹 서버 · 클러스터 도구(사람이 직접 쓰는 자가 호스팅 앱은 유지) | etcd, Prometheus, Traefik |
 | 플랫폼 보조 CLI | 배포 파일이 본체가 아니라 본체 서버를 다루는 CLI뿐 | dify, ragflow |
 | AI 계정 · 무료 등급 중계 | 구독 계정이나 무료 등급을 모아 API로 중계, 계정을 돌려 씀(자기 API 키를 쓰는 게이트웨이는 유지) | |
+| 콘텐츠 무단 이용 | 무단 출처의 영상 · 만화를 모아 보는 앱, DRM 해제 도구 | |
+| 현세대 콘솔 | Switch · Switch 2 · PS5 · Xbox Series의 에뮬레이터, 게임 이식, 탈옥 도구(이전 세대 에뮬레이터는 유지) | |
+| 탐지 회피 | 안티 디텍트 브라우저, 비밀번호 추출 · 해독 도구 | |
 
 - 저장소를 만든 지 얼마 안 됐다는 이유로는 제외하지 않으며, `created_at`으로 새 저장소를 구분할 수 있음
 
@@ -110,7 +113,7 @@ curl -fsSL https://raw.githubusercontent.com/ForUltraplayer/patchcrab-catalog/ma
 | 별 조작 판별 | 미수행 |
 | 차단 규칙 | 토픽 · 설명 · 이름 기반, 누락과 오탐 가능 |
 | `kind` · `category` | 추정값, [config/overrides.json](config/overrides.json)으로 수정 |
-| 후보 범위 | GitHub 검색으로 모은 최대 3,200개, 전체 저장소 아님 |
+| 후보 범위 | 인기 · 생성 시기 · 토픽 · 언어로 GitHub을 검색한 결과(최대 9,000개), 전체 저장소 아님<br>`new_releases`와 `popular`도 이 후보 안에서 정렬 |
 | Linux `.tar.gz` | 배포 파일로 세지 않음 |
 
 ## 수정 요청
@@ -126,7 +129,7 @@ Python 3.12 이상이 필요하며 추가 패키지는 없음
 
 1. `GITHUB_TOKEN` 환경 변수를 설정하거나 `gh auth login`으로 로그인함
 2. 시험을 실행함
-3. 목록을 생성함(10분 넘게 걸릴 수 있음)
+3. 목록을 생성함(30분 넘게 걸릴 수 있음)
 4. 생성한 목록을 검증함
 
 ```sh
