@@ -132,7 +132,19 @@ class BlocklistTests(unittest.TestCase):
         self.assertEqual(self.reason(description=":electron: Build cross-platform desktop apps with JavaScript"),
                          "library_or_framework")
         self.assertEqual(self.reason(description="Rust GUI components for desktop"), "library_or_framework")
-        self.assertEqual(gc.block_reason(repo(licenseInfo=None), BLOCKLIST), "no_license")
+        self.assertIsNone(gc.block_reason(repo(licenseInfo=None), BLOCKLIST))
+        self.assertIsNone(gc.build_entry(repo(licenseInfo=None), {})["license"])
+
+    def test_adult_terms_follow_komi_as_whole_words(self):
+        for description in ("Browse booru images", "A waifu companion", "Sex education game", "Viewer (18+)",
+                            "18+ games launcher"):
+            with self.subTest(description=description):
+                self.assertEqual(self.reason(description=description), "adult_content")
+        self.assertEqual(self.reason(topics=("ecchi",)), "adult_content")
+        for description in ("Tools for Essex schools", "Sexagesimal calculator", "waifu2x image upscaler",
+                            "Requires Java 18+", "Node.js 18+ required", "Uncensored local chat"):
+            with self.subTest(description=description):
+                self.assertIsNone(self.reason(description=description))
 
 
 class ReadmeTests(unittest.TestCase):
@@ -254,14 +266,13 @@ class RemovedTests(unittest.TestCase):
 
 class CandidateTests(unittest.TestCase):
     def item(self, name, stars, created=800, pushed=1, **extra):
-        return {"full_name": name, "stars": stars, "licensed": True, "language": "Rust", "topics": [],
+        return {"full_name": name, "stars": stars, "topics": [],
                 "description": "A desktop app", "created_at": ago(created), "pushed_at": ago(pushed), **extra}
 
     def test_cap_keeps_previous_and_fresh_repositories(self):
         found = {i["full_name"]: i for i in (
             self.item("o/big", 90000), self.item("o/mid", 9000), self.item("o/fresh", 150, created=30),
-            self.item("o/list", 99999, language=None), self.item("o/dead", 99999, pushed=900),
-            self.item("o/unlicensed", 99999, licensed=False), self.item("o/cheat", 99999, description="Aimbot"))}
+            self.item("o/dead", 99999, pushed=900), self.item("o/cheat", 99999, description="Aimbot"))}
         limit, gc.MAX_CANDIDATES = gc.MAX_CANDIDATES, 3
         try:
             ordered = gc.order_candidates(found, {"o/previous": 1}, BLOCKLIST, NOW)

@@ -2,7 +2,7 @@
 
 [한국어](README.md)
 
-The list of open-source Windows and Linux apps read by the Discover tab of [PatchCrab](https://github.com/ForUltraplayer/PatchCrab) 0.3.0.
+The list of Windows and Linux apps released on GitHub, read by the Discover tab of [PatchCrab](https://github.com/ForUltraplayer/PatchCrab) 0.3.0.
 
 - GitHub Actions rebuilds it daily at 06:17 UTC. GitHub may delay scheduled runs.
 - It is a single static JSON file with no server, so browsing it does not consume your GitHub API quota.
@@ -62,7 +62,7 @@ The full format is in [schemas/catalog-v1.schema.json](schemas/catalog-v1.schema
 |---|---|---|---|
 | `trending` | 100+ stars, latest release within 90 days<br>without star history, only repos created within 365 days | average stars gained per day | 100 |
 | `new_releases` | 500+ stars, latest release within 14 days | release time, newest first | 150 |
-| `popular` | 1,000+ stars, latest release within 730 days | stars | 250 |
+| `popular` | 1,000+ stars, latest release within 730 days | stars | 300 |
 
 - The daily average comes from up to 8 days of star history.
 - Without history it is `stars / days since creation` (at least 14 days).
@@ -77,7 +77,7 @@ The full format is in [schemas/catalog-v1.schema.json](schemas/catalog-v1.schema
 | `kind` | `app` or `cli`, inferred from topics, description and file names |
 | `name` | Repository name, with the owner added when it is generic (`desktop`) or duplicated |
 | `stars_delta_7d` | Difference from the record 7 days ago (else 6 or 8), or `null` when there is none |
-| `license`, `homepage` | `null` when absent |
+| `license`, `homepage` | `null` when absent. A repository with a `null` license may not be open source. |
 | `platforms` | `windows-x64`, `windows-arm64`, `linux-x64`, `linux-arm64` |
 | `forms` | `installer` (.exe, .msi), `portable` (Windows .zip), `appimage`, `deb` |
 | `has_digest` | `true` when every installable file has a GitHub SHA-256 |
@@ -90,14 +90,15 @@ The full format is in [schemas/catalog-v1.schema.json](schemas/catalog-v1.schema
 - The latest stable release has at least one Windows `.exe`, `.msi` or Windows-named `.zip`, or a Linux `.AppImage` or `.deb`.
 - Source archives, signatures, checksums, debug symbols, SDKs and plugin files do not count.
 - macOS, 32-bit ARM and 32-bit Linux files are excluded.
-- Archived or disabled repositories, repositories without a license file, and forks under 1,000 stars are excluded.
+- Archived or disabled repositories and forks under 1,000 stars are excluded.
+- A license file is not required: repositories that publish installers are listed without one (Obsidian, Claude Code).
 - [config/blocklist.json](config/blocklist.json) excludes libraries, frameworks, game cheats, cracks and activators, piracy tools, crypto wallets and trading bots, kernel drivers, Windows debloat tools and adult content apps.
+- Adult terms follow `BLOCKED_TOPICS` of [Komi Store](https://github.com/komi-store/komi-store-backend-data): topics match exactly, descriptions match whole words.
 - These classes are excluded too:
 
 | Class | Rule | Examples |
 |---|---|---|
 | Server infrastructure | Databases, search engines, object stores, web servers and cluster tools that other services run on. Self-hosted apps that people use directly stay. | etcd, Prometheus, Traefik |
-| Platform companion CLI | The only release files are a CLI for a separate server platform | dify, ragflow |
 | AI account or free-tier relay | Relays subscription accounts or pooled free tiers as an API, or rotates accounts. Gateways for your own API keys stay. | |
 | Unauthorized content | Apps that aggregate video or comics from unauthorized sources, DRM removal tools | |
 | Current consoles | Emulators, game ports and jailbreak tools for Switch, Switch 2, PS5 and Xbox Series. Older-generation emulators stay. | |
@@ -113,7 +114,7 @@ The full format is in [schemas/catalog-v1.schema.json](schemas/catalog-v1.schema
 | Fake star detection | Not performed |
 | Blocklist rules | Based on topics, description and name; misses and false positives are possible |
 | `kind`, `category` | Inferred; fix in [config/overrides.json](config/overrides.json) |
-| Candidates | Results of GitHub searches by popularity, creation date, topic and language (up to 9,000), not all of GitHub. `new_releases` and `popular` are ranked within them. |
+| Candidates | Results of GitHub searches by popularity, creation date, topic and language (up to 10,000), not all of GitHub. `new_releases` and `popular` are ranked within them. |
 | Linux `.tar.gz` | Not counted as an installable file |
 
 ## Corrections

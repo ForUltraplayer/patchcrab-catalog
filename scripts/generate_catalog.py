@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-FEED_LIMITS = {"trending": 100, "new_releases": 150, "popular": 250}
+FEED_LIMITS = {"trending": 100, "new_releases": 150, "popular": 300}
 FEED_MIN_STARS = {"trending": 100, "new_releases": 500, "popular": 1000}
 NEW_RELEASE_DAYS = 14
 TRENDING_MAX_AGE_DAYS = 365  # 별 증가 이력이 없는 저장소는 이 기간 안에 만든 것만 trending 대상
@@ -35,7 +35,7 @@ REMOVED_KEEP_DAYS = 30
 HISTORY_KEEP_DAYS = 8
 MIN_ENTRIES = 50
 MAX_CATALOG_BYTES = 1_500_000
-MAX_CANDIDATES = 9000
+MAX_CANDIDATES = 10000
 # GraphQL 비용은 질의 하나에 1점이므로 한 번에 묶는 수가 곧 조회 가능한 후보 수다. 질의가 너무 크면 반으로 나눠 다시 보낸다.
 REPO_BATCH = 25
 
@@ -177,9 +177,6 @@ def block_reason(repo, blocklist):
     owner = full.split("/")[0]
     if owner in {o.lower() for o in blocklist.get("owners", [])}:
         return "blocked_owner"
-    # 라이선스 파일이 없는 저장소는 오픈소스로 볼 수 없다.
-    if not repo.get("licenseInfo"):
-        return "no_license"
     topics = set(topics_of(repo))
     name = full.split("/", 1)[1]
     text = f"{name} {repo.get('description') or ''} {' '.join(sorted(topics))}"
@@ -596,8 +593,7 @@ class GitHub:
             data = self._request(url)
             return {"total": data["total_count"],
                     "items": [{"full_name": i["full_name"], "stars": i["stargazers_count"],
-                               "archived": i["archived"], "fork": i["fork"], "licensed": bool(i["license"]),
-                               "language": i["language"], "topics": i.get("topics", []),
+                               "archived": i["archived"], "fork": i["fork"], "topics": i.get("topics", []),
                                "description": i["description"], "created_at": i["created_at"],
                                "pushed_at": i["pushed_at"]} for i in data["items"]]}
 
@@ -703,14 +699,11 @@ def discover(api, now):
 
 def worth_fetching(item, blocklist, now):
     """검색 결과만으로 실릴 수 없다고 알 수 있는 저장소는 GraphQL로 조회하지 않는다."""
-    if item["language"] is None:  # 코드가 없는 목록 · 문서 저장소
-        return False
     if (now - parse_time(item["pushed_at"])).days > POPULAR_MAX_RELEASE_DAYS:
         return False
     return not block_reason({
         "nameWithOwner": item["full_name"],
         "description": item["description"],
-        "licenseInfo": item["licensed"] or None,
         "repositoryTopics": {"nodes": [{"topic": {"name": t}} for t in item["topics"]]},
     }, blocklist)
 
